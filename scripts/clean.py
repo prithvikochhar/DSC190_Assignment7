@@ -34,6 +34,7 @@ def main() -> None:
     df["duration_seconds"] = pd.to_numeric(df["duration_seconds"], errors="coerce")
     df = df.dropna(subset=["duration_seconds"])
     df = df[df["duration_seconds"] > 0]
+    df["duration_seconds"] = df["duration_seconds"].astype(int)
     df["timestamp"] = df["timestamp"].astype(str).str.strip()
     df["timestamp"] = df["timestamp"].apply(parse_timestamp)
     df = df.dropna(subset=["timestamp"])
